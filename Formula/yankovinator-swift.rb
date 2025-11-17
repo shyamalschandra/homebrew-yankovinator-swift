@@ -15,19 +15,23 @@ class YankovinatorSwift < Formula
   depends_on "swift" => :build
 
   def install
+    # Build the Swift package in release mode
+    # Swift Package Manager will automatically resolve dependencies:
+    # - swift-argument-parser
+    # - async-http-client
     system "swift", "build", "-c", "release", "--disable-sandbox"
     
     # Install yankovinator CLI
     bin.install ".build/release/yankovinator"
     
-    # Install keyword-generator CLI if it exists
-    if File.exist?(".build/release/keyword-generator")
-      bin.install ".build/release/keyword-generator"
-    end
+    # Install keyword-generator CLI
+    bin.install ".build/release/keyword-generator"
   end
 
   test do
     # Test that the binaries are installed and runnable
     assert_match "Convert songs into parodies", shell_output("#{bin}/yankovinator --help", 1)
+    assert_match "Generate keyword:definition pairs", shell_output("#{bin}/keyword-generator --help", 1)
   end
+end
 end
