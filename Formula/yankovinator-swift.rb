@@ -34,4 +34,3 @@ class YankovinatorSwift < Formula
     assert_match "Generate keyword:definition pairs", shell_output("#{bin}/keyword-generator --help", 1)
   end
 end
-end
